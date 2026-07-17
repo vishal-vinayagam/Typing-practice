@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Practice</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="glass-panel">
+        <div class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+        </div>
+        <div class="header-controls">
+            <div class="timer-display" id="timerDisplay">00:00</div>
+            <select id="timerMode" class="styled-select" aria-label="Timer Mode">
+                <option value="60">1 Minute</option>
+                <option value="300">5 Minutes</option>
+                <option value="600">10 Minutes</option>
+                <option value="custom">Custom</option>
+                <option value="0">Unlimited</option>
+            </select>
+            <input id="customTimerInput" class="timer-input hidden" type="number" min="1" max="180" step="1" value="10" aria-label="Custom timer in minutes">
+            <button id="themeToggle" class="icon-btn" aria-label="Toggle Theme">👹</button>
+            <button id="btnHelp" class="icon-btn" aria-label="How to use this page">🤔</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <section class="card glass-panel section-source">
+            <div class="card-header">
+                <h2>Source Text</h2>
+                <div class="source-controls">
+                    <select id="sampleSelect" class="styled-select">
+                        <option value="">-- Load Sample --</option>
+                        <option value="easy">Easy (Quotes)</option>
+                        <option value="medium">Medium (Paragraph)</option>
+                        <option value="hard">Hard (Punctuation)</option>
+                        <option value="code">Programming Code</option>
+                    </select>
+                </div>
+            </div>
+            <textarea id="sourceText" placeholder="Paste or type the paragraph you want to practice..." spellcheck="false"></textarea>
+            <div class="live-stats">
+                <span>Words: <strong id="srcWords">0</strong></span>
+                <span>Chars: <strong id="srcChars">0</strong></span>
+                <span>Est. Reading Time: <strong id="srcReadTime">0m</strong></span>
+            </div>
+        </section>
+
+        <section class="card glass-panel section-typing">
+            <div class="card-header">
+                <h2>Rewrite Below</h2>
+            </div>
+            <div class="editor-container">
+                <textarea id="typingInput" placeholder="__Start typing here..." spellcheck="false"></textarea>
+                <div id="typingOverlay" class="typing-overlay" aria-hidden="true"></div>
+            </div>
+            <div class="action-buttons">
+                <button id="btnStart" class="btn primary">Start</button>
+                <button id="btnCompare" class="btn secondary">Compare (Ctrl+Enter)</button>
+                <button id="btnReset" class="btn danger">Reset (Ctrl+R)</button>
+                <button id="btnClear" class="btn outline">Clear All (Esc)</button>
+            </div>
+        </section>
+    </main>
+
+    <div id="resultsModal" class="modal-overlay hidden">
+        <div class="modal-content glass-panel">
+            <h2>Results <span id="gradeBadge" class="badge">A+</span></h2>
+            <p id="resultMotivation" class="result-motivation"></p>
+            <div class="stats-grid">
+                <div class="stat-card"><h3>Accuracy</h3><p id="resAccuracy">0%</p></div>
+                <div class="stat-card"><h3>WPM</h3><p id="resWPM">0</p></div>
+                <div class="stat-card"><h3>CPM</h3><p id="resCPM">0</p></div>
+                <div class="stat-card"><h3>Time Taken</h3><p id="resTime">0s</p></div>
+                <div class="stat-card"><h3>Total Words</h3><p id="resWords">0</p></div>
+                <div class="stat-card"><h3>Mistakes</h3><p id="resMistakes">0</p></div>
+            </div>
+            <div class="comparison-viewer">
+                <h3>Detailed Comparison</h3>
+                <div id="diffOutput" class="diff-output"></div>
+            </div>
+            <div class="modal-actions">
+                <button id="btnCloseModal" class="btn primary">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="helpModal" class="modal-overlay hidden">
+        <div class="modal-content glass-panel help-modal-content">
+            <h2>How to Use</h2>
+            <p class="help-intro">Use this page to practice typing with a source paragraph and a live mirrored typing area.</p>
+            <ul class="help-list">
+                <li>Select a timer from 1, 5, 10 minutes, or choose Custom to set your own time.</li>
+                <li>Paste text into Source Text, or load a sample paragraph.</li>
+                <li>Click Start and type in the bottom editor. The screen stays synced as you reach the last visible line.</li>
+                <li>Use Compare to finish and see your accuracy, WPM, CPM, and mistakes.</li>
+                <li>Click outside this popup or press the Close button to dismiss it.</li>
+                <li>WPM - Words Per Minute</li>
+                <li>CPM - Characters Per Minute</li>    
+                <li>Use Ctrl+Enter to Compare, Ctrl+R to Reset, and Esc to Clear All.</li>
+                <li>Happy typing! 🚀😁</li>
+            </ul>
+            <div class="modal-actions">
+                <button id="btnCloseHelp" class="btn primary">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="page-footer glass-panel">
+        <span>Created by Vishal😁</span>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
